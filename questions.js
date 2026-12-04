@@ -696,6 +696,773 @@ const QUESTIONS = [
   explanation: "Every enum automatically gets a static values() method returning an array of all its constants, perfect for a for-each loop."
 },
 
+// =============== POST-MIDTERM: EXCEPTIONS THROUGH LAMBDA EXPRESSIONS (WEEKS 8-15) ===============
+
+// ======================= EXCEPTIONS AND ERROR HANDLING (WEEK 8) =======================
+{
+  category: "Exceptions and Error Handling",
+  question: "What is the output of the code below?",
+  code: "try {\n    int[] arr = {1, 2, 3};\n    System.out.println(arr[5]);\n} catch (NullPointerException e) {\n    System.out.println(\"NPE\");\n} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.println(\"AIOOBE\");\n}",
+  options: [
+    "NPE",
+    "AIOOBE",
+    "Compile error: catch blocks in the wrong order",
+    "5",
+    "Nothing is printed"
+  ],
+  answer: 1,
+  explanation: "arr[5] throws ArrayIndexOutOfBoundsException, which matches the second catch block; NullPointerException and ArrayIndexOutOfBoundsException are unrelated sibling types, so order here is fine."
+},
+{
+  category: "Exceptions and Error Handling",
+  question: "Which best describes a *checked* exception in Java?",
+  options: [
+    "A RuntimeException subclass, checked automatically by the JVM.",
+    "An exception the compiler forces you to either catch or declare with `throws`.",
+    "An exception that can only occur inside a try block.",
+    "Any exception whose name ends in \"Exception\".",
+    "An exception the compiler checks for, but then ignores."
+  ],
+  answer: 1,
+  explanation: "Checked exceptions (like IOException) are enforced at compile time - you must handle or declare them."
+},
+{
+  category: "Exceptions and Error Handling",
+  question: "What is printed, and in what order, when `test()` is called as `System.out.println(test());`?",
+  code: "public static int test() {\n    try {\n        return 1;\n    } finally {\n        System.out.println(\"finally ran\");\n    }\n}",
+  options: [
+    "Nothing is printed; it returns 1.",
+    "\"finally ran\" is printed, then 1 is printed.",
+    "1 is printed, then \"finally ran\" is printed.",
+    "Compile error: cannot have finally after return.",
+    "\"finally ran\" is printed, and the method never actually returns."
+  ],
+  answer: 1,
+  explanation: "`finally` always runs before the method truly returns its value - even though `return 1;` already executed - so the message prints first, then `println` prints the returned 1."
+},
+{
+  category: "Exceptions and Error Handling",
+  question: "Which exception type must a method either catch or declare with `throws` in its signature?",
+  options: [
+    "RuntimeException and its subclasses.",
+    "Error and its subclasses.",
+    "Checked exceptions (e.g. IOException).",
+    "NullPointerException specifically.",
+    "None - Java never requires this."
+  ],
+  answer: 2,
+  explanation: "Only checked exceptions are enforced by the compiler this way; unchecked (RuntimeException) and Error are not."
+},
+{
+  category: "Exceptions and Error Handling",
+  question: "To actually signal this error from a `withdraw` method, which line would you add inside it?",
+  code: "public class InsufficientFundsException extends Exception {\n    public InsufficientFundsException(String message) {\n        super(message);\n    }\n}",
+  options: [
+    "catch (InsufficientFundsException e) { }",
+    "throw new InsufficientFundsException(\"Not enough funds\");",
+    "throws InsufficientFundsException;",
+    "new InsufficientFundsException();",
+    "InsufficientFundsException();"
+  ],
+  answer: 1,
+  explanation: "`throw` (not `throws`) actually raises the exception, and you must construct an instance of it with `new`."
+},
+{
+  category: "Exceptions and Error Handling",
+  question: "A method that can raise a checked exception but does not catch it must include which clause in its signature?",
+  options: [
+    "catches IOException",
+    "throw IOException",
+    "throws IOException",
+    "@throws IOException",
+    "exception IOException"
+  ],
+  answer: 2,
+  explanation: "`throws IOException` in the method signature tells callers this method might propagate that checked exception."
+},
+{
+  category: "Exceptions and Error Handling",
+  question: "What is wrong with the code below?",
+  code: "try {\n    ...\n} catch (Exception e) {\n    System.out.println(\"general\");\n} catch (ArithmeticException e) {\n    System.out.println(\"arithmetic\");\n}",
+  options: [
+    "Nothing; it compiles and runs fine.",
+    "Compile error: the ArithmeticException catch is unreachable, since Exception already catches everything.",
+    "Runtime error: both catch blocks always run.",
+    "Compile error: Exception cannot be caught.",
+    "It will always print \"arithmetic\" first."
+  ],
+  answer: 1,
+  explanation: "catch blocks are checked top-to-bottom; once the broader `Exception` is listed first, the more specific `ArithmeticException` below it can never be reached - a compile error."
+},
+{
+  category: "Exceptions and Error Handling",
+  question: "What is the output of the code below?",
+  code: "try {\n    System.out.println(\"A\");\n    throw new RuntimeException(\"boom\");\n} catch (RuntimeException e) {\n    System.out.println(\"B: \" + e.getMessage());\n} finally {\n    System.out.println(\"C\");\n}",
+  options: [
+    "A",
+    "A B: boom",
+    "A, then \"B: boom\", then C (one per line)",
+    "A, then C (finally skips because an exception was thrown)",
+    "Nothing - an uncaught exception crashes before any printing"
+  ],
+  answer: 2,
+  explanation: "The try block prints A, then throws; the catch block handles it and prints B: boom; finally *always* runs afterward and prints C."
+},
+
+// ======================= GENERICS (WEEK 9) =======================
+{
+  category: "Generics",
+  question: "Which generic class declaration is syntactically correct for a simple container holding one item of any type?",
+  options: [
+    "public class Box<T> { private T item; }",
+    "public class Box<type> { private type item; }",
+    "public class Box(T) { private T item; }",
+    "public class Box<T extends> { private T item; }",
+    "public class Box { private <T> item; }"
+  ],
+  answer: 0,
+  explanation: "A type parameter is declared in angle brackets right after the class name: `class Box<T>`."
+},
+{
+  category: "Generics",
+  question: "Given `Box<String> b = new Box<>();`, what is the compile-time type of `b.getItem()` if `getItem()` returns `T`?",
+  options: [
+    "Object",
+    "String",
+    "T",
+    "Box",
+    "Compile error"
+  ],
+  answer: 1,
+  explanation: "For this specific instance, T is bound to String, so the compiler treats getItem()'s return type as String."
+},
+{
+  category: "Generics",
+  question: "Which declaration restricts `T` to only types that implement `Comparable<T>` (so you can call `compareTo`)?",
+  options: [
+    "<T implements Comparable<T>>",
+    "<T extends Comparable<T>>",
+    "<T: Comparable<T>>",
+    "<Comparable<T> T>",
+    "<T super Comparable<T>>"
+  ],
+  answer: 1,
+  explanation: "Java always uses the keyword `extends` to bound a type parameter, even when bounding to an interface."
+},
+{
+  category: "Generics",
+  question: "Where does a generic method declare its own type parameter?",
+  code: "public static <T> void printArray(T[] arr) {\n    for (T item : arr) {\n        System.out.println(item);\n    }\n}",
+  options: [
+    "After the method name, in parentheses.",
+    "Right before the return type, in angle brackets.",
+    "It can't - only classes can be generic.",
+    "In the throws clause.",
+    "As the first parameter."
+  ],
+  answer: 1,
+  explanation: "A generic method's own `<T>` appears immediately before its return type: `static <T> void printArray(...)`."
+},
+{
+  category: "Generics",
+  question: "What happens if you try to write `new T[10]` inside a generic class `Box<T>`?",
+  options: [
+    "It works exactly like `new Object[10]`.",
+    "Compile error - you cannot instantiate a generic array type directly.",
+    "It creates an array of Integers by default.",
+    "It only works if T extends Number.",
+    "It throws a runtime ClassCastException."
+  ],
+  answer: 1,
+  explanation: "Due to type erasure, the JVM doesn't know what T is at runtime, so `new T[...]` is disallowed by the compiler."
+},
+{
+  category: "Generics",
+  question: "Which parameter type accepts a List of ANY type (List<String>, List<Integer>, etc.) when you only need to read from it?",
+  options: [
+    "List<T>",
+    "List<Object>",
+    "List<?>",
+    "List<Any>",
+    "List<*>"
+  ],
+  answer: 2,
+  explanation: "The wildcard `List<?>` means \"a list of some unknown type\" and can accept a list of any element type."
+},
+{
+  category: "Generics",
+  question: "Why can't you write `if (obj instanceof List<String>)` in Java?",
+  options: [
+    "Syntax error - instanceof only works on classes, not interfaces.",
+    "Due to type erasure, generic type info isn't available at runtime, so you can only check `instanceof List<?>` or `instanceof List`.",
+    "List<String> is a primitive type.",
+    "You actually can - this is valid Java.",
+    "instanceof never works with any collection."
+  ],
+  answer: 1,
+  explanation: "Generic type parameters are erased at compile time, so at runtime the JVM only knows \"this is a List,\" not what it holds."
+},
+{
+  category: "Generics",
+  question: "Given the generic class below, which call is valid?",
+  code: "public class NumberBox<T extends Number> {\n    private T value;\n    public NumberBox(T value) { this.value = value; }\n    public double doubleValue() { return value.doubleValue(); }\n}",
+  options: [
+    "new NumberBox<String>(\"5\")",
+    "new NumberBox<Integer>(5)",
+    "new NumberBox<Object>(new Object())",
+    "new NumberBox<Boolean>(true)",
+    "new NumberBox<>(\"hello\")"
+  ],
+  answer: 1,
+  explanation: "T is bounded to `extends Number`; Integer is a subclass of Number, but String/Object/Boolean are not."
+},
+
+// ======================= COLLECTIONS FRAMEWORK (WEEK 10) =======================
+{
+  category: "Collections Framework",
+  question: "Which interface do both ArrayList and LinkedList implement?",
+  options: [
+    "Set",
+    "List",
+    "Map",
+    "Queue only",
+    "Iterable only, not List"
+  ],
+  answer: 1,
+  explanation: "Both are concrete implementations of the List interface (LinkedList also implements Deque/Queue, but List is the shared one here)."
+},
+{
+  category: "Collections Framework",
+  question: "What is the main practical difference between ArrayList and LinkedList for *random access* (get(i))?",
+  options: [
+    "ArrayList is O(1) (direct index); LinkedList is O(n) (must walk the chain).",
+    "They're both O(1).",
+    "They're both O(n).",
+    "ArrayList is O(n); LinkedList is O(1).",
+    "Random access isn't supported by either."
+  ],
+  answer: 0,
+  explanation: "ArrayList stores elements in a contiguous array (direct indexing); LinkedList must traverse node by node."
+},
+{
+  category: "Collections Framework",
+  question: "What does `names` contain after this code runs?",
+  code: "List<String> names = new ArrayList<>(List.of(\"Ann\", \"Bo\", \"Cy\"));\nIterator<String> it = names.iterator();\nwhile (it.hasNext()) {\n    String n = it.next();\n    if (n.equals(\"Bo\")) {\n        it.remove();\n    }\n}",
+  options: [
+    "[Ann, Bo, Cy] (unchanged)",
+    "[Ann, Cy]",
+    "[Ann]",
+    "Throws ConcurrentModificationException",
+    "[Bo]"
+  ],
+  answer: 1,
+  explanation: "Iterator.remove() is the safe way to remove an element mid-iteration, leaving [Ann, Cy]."
+},
+{
+  category: "Collections Framework",
+  question: "What happens when the code below runs?",
+  code: "for (String n : names) {\n    if (n.equals(\"Bo\")) {\n        names.remove(n);\n    }\n}",
+  options: [
+    "Nothing - this is the correct way to remove while iterating.",
+    "Throws ConcurrentModificationException because the list is structurally modified during a for-each loop.",
+    "This only works for LinkedList, not ArrayList.",
+    "It silently skips the removal.",
+    "It removes every element instead of just \"Bo\"."
+  ],
+  answer: 1,
+  explanation: "Calling the collection's own remove() during a for-each (instead of the iterator's remove()) throws ConcurrentModificationException."
+},
+{
+  category: "Collections Framework",
+  question: "What is printed by the code below?",
+  code: "Queue<Integer> q = new LinkedList<>();\nq.offer(1);\nq.offer(2);\nq.offer(3);\nSystem.out.println(q.poll());\nSystem.out.println(q.peek());",
+  options: [
+    "1 then 1",
+    "1 then 2",
+    "3 then 2",
+    "1 then 3",
+    "3 then 1"
+  ],
+  answer: 1,
+  explanation: "poll() removes and returns the front (1); peek() then returns the new front (2) without removing it."
+},
+{
+  category: "Collections Framework",
+  question: "Which Collection method returns the number of elements currently stored?",
+  options: [
+    "length()",
+    "length (a field)",
+    "size()",
+    "count()",
+    "getSize()"
+  ],
+  answer: 2,
+  explanation: "Java Collections use `size()`; arrays use `.length`, but Collections use the `size()` method."
+},
+{
+  category: "Collections Framework",
+  question: "What's the key behavioral difference between a List and a Set?",
+  options: [
+    "A List allows duplicates and preserves insertion order; a Set does not allow duplicates.",
+    "A Set allows duplicates; a List does not.",
+    "They are identical interfaces.",
+    "A List can only hold numbers.",
+    "A Set is always sorted; a List never is."
+  ],
+  answer: 0,
+  explanation: "Lists are ordered and allow duplicate elements; Sets enforce uniqueness (and are not guaranteed ordered, depending on implementation)."
+},
+{
+  category: "Collections Framework",
+  question: "An ArrayList's internal array becomes full. What happens when you call `add()` one more time?",
+  options: [
+    "A compile error occurs.",
+    "It throws an exception immediately.",
+    "It automatically allocates a larger internal array and copies the existing elements over.",
+    "It silently discards the new element.",
+    "It converts itself into a LinkedList."
+  ],
+  answer: 2,
+  explanation: "ArrayList grows dynamically: when full, it allocates a bigger backing array (often double the size) and copies everything over."
+},
+
+// ======================= RECURSION (WEEK 11) =======================
+{
+  category: "Recursion",
+  question: "Every correct recursive method must have at least one:",
+  options: [
+    "Loop",
+    "Base case that stops the recursion",
+    "Static variable",
+    "Return type of void",
+    "Private constructor"
+  ],
+  answer: 1,
+  explanation: "Without a base case, the method would call itself forever."
+},
+{
+  category: "Recursion",
+  question: "What does `fact(4)` return?",
+  code: "public static int fact(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * fact(n - 1);\n}",
+  options: [
+    "4",
+    "10",
+    "24",
+    "120",
+    "Infinite recursion"
+  ],
+  answer: 2,
+  explanation: "fact(4) = 4 × fact(3) = 4×3×fact(2) = 4×3×2×fact(1) = 4×3×2×1 = 24."
+},
+{
+  category: "Recursion",
+  question: "For `fact(4)` above, how many total stack frames (calls to fact) exist at the deepest point, just before any return?",
+  options: [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  answer: 3,
+  explanation: "fact(4), fact(3), fact(2), and fact(1) are all on the stack at once, right when fact(1) hits the base case - 4 frames."
+},
+{
+  category: "Recursion",
+  question: "What happens when you call `mystery(5)` below?",
+  code: "public static int mystery(int n) {\n    return n * mystery(n - 1);\n}",
+  options: [
+    "Returns 120",
+    "Returns 0",
+    "Compile error: missing base case",
+    "Runs until a StackOverflowError, since there is no base case to stop it.",
+    "Returns 5"
+  ],
+  answer: 3,
+  explanation: "There is no condition that stops the recursion, so it keeps calling itself (n keeps decreasing forever) until the stack overflows."
+},
+{
+  category: "Recursion",
+  question: "What is `fib(5)`?",
+  code: "public static int fib(int n) {\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}",
+  options: [
+    "3",
+    "5",
+    "8",
+    "13",
+    "4"
+  ],
+  answer: 1,
+  explanation: "The Fibonacci sequence starting at fib(0) is 0, 1, 1, 2, 3, 5, ... so fib(5) = 5."
+},
+{
+  category: "Recursion",
+  question: "Which statement about recursion is TRUE?",
+  options: [
+    "Recursion is always faster than an equivalent loop.",
+    "Every recursive method can be rewritten using iteration (a loop) instead.",
+    "Recursive methods never use the call stack.",
+    "Java does not support recursion.",
+    "A recursive method can never return a value."
+  ],
+  answer: 1,
+  explanation: "Recursion and iteration are equally powerful - anything written recursively can also be written with a loop (and vice versa)."
+},
+{
+  category: "Recursion",
+  question: "What does `sum(new int[]{2, 4, 6}, 0)` return?",
+  code: "public static int sum(int[] arr, int i) {\n    if (i == arr.length) {\n        return 0;\n    }\n    return arr[i] + sum(arr, i + 1);\n}",
+  options: [
+    "0",
+    "2",
+    "6",
+    "12",
+    "Compile error"
+  ],
+  answer: 3,
+  explanation: "sum adds arr[0] + arr[1] + arr[2] recursively = 2 + 4 + 6 = 12."
+},
+{
+  category: "Recursion",
+  question: "What is the most likely result of calling a recursive method whose base case is never actually reached (a logic bug)?",
+  options: [
+    "The JVM automatically detects and fixes it.",
+    "It returns null.",
+    "A StackOverflowError is eventually thrown once the call stack is exhausted.",
+    "It becomes an infinite loop that never uses any memory.",
+    "A compile-time error is reported."
+  ],
+  answer: 2,
+  explanation: "Each unfinished recursive call keeps its own stack frame; with no base case, frames pile up until memory runs out."
+},
+
+// ======================= SORTING AND SEARCHING (WEEK 12) =======================
+{
+  category: "Sorting and Searching",
+  question: "Bubble sort works by:",
+  options: [
+    "Repeatedly selecting the minimum remaining element and moving it to the front.",
+    "Repeatedly swapping adjacent elements that are out of order, letting large values \"bubble\" to the end.",
+    "Dividing the array in half, sorting each half, then merging.",
+    "Picking a pivot and partitioning around it.",
+    "Inserting each new element into its correct position among the already-sorted elements before it."
+  ],
+  answer: 1,
+  explanation: "Bubble sort's defining move is swapping adjacent out-of-order pairs, pass after pass."
+},
+{
+  category: "Sorting and Searching",
+  question: "Selection sort works by:",
+  options: [
+    "Swapping adjacent out-of-order elements repeatedly.",
+    "Repeatedly finding the minimum (or maximum) of the unsorted remainder and swapping it into place.",
+    "Recursively dividing the array and merging sorted halves.",
+    "Inserting each element into its correct position among the elements before it.",
+    "Randomly shuffling until sorted."
+  ],
+  answer: 1,
+  explanation: "Each pass of selection sort scans the unsorted remainder for the smallest value and swaps it into position."
+},
+{
+  category: "Sorting and Searching",
+  question: "Insertion sort works by:",
+  options: [
+    "Finding the global minimum first, always.",
+    "Dividing and conquering recursively.",
+    "Taking each element in turn and inserting it into its correct position among the already-sorted elements before it.",
+    "Comparing only the first and last elements.",
+    "Bubbling the largest element to the front."
+  ],
+  answer: 2,
+  explanation: "Insertion sort grows a sorted prefix one element at a time, shifting larger elements over to make room."
+},
+{
+  category: "Sorting and Searching",
+  question: "What does the array look like after just the FIRST full pass of bubble sort (adjacent swaps, left to right)?",
+  code: "Array: [5, 2, 4, 1]",
+  options: [
+    "[1, 2, 4, 5]",
+    "[2, 4, 1, 5]",
+    "[2, 5, 4, 1]",
+    "[5, 2, 4, 1]",
+    "[1, 5, 2, 4]"
+  ],
+  answer: 1,
+  explanation: "(5,2)→swap→[2,5,4,1]; (5,4)→swap→[2,4,5,1]; (5,1)→swap→[2,4,1,5] - the largest value (5) \"bubbles\" all the way to the end."
+},
+{
+  category: "Sorting and Searching",
+  question: "Binary search requires the array to be:",
+  options: [
+    "Of even length",
+    "Sorted",
+    "All positive numbers",
+    "Smaller than 100 elements",
+    "A LinkedList, not an array"
+  ],
+  answer: 1,
+  explanation: "Binary search relies on being able to rule out half the remaining range each step - that only works on sorted data."
+},
+{
+  category: "Sorting and Searching",
+  question: "What is the time complexity of binary search on an array of n elements?",
+  options: [
+    "O(1)",
+    "O(n)",
+    "O(log n)",
+    "O(n log n)",
+    "O(n^2)"
+  ],
+  answer: 2,
+  explanation: "Each comparison eliminates half of the remaining search space, giving logarithmic time."
+},
+{
+  category: "Sorting and Searching",
+  question: "Using binary search on the sorted array below, which index does the FIRST comparison check (0-indexed)?",
+  code: "Array (sorted, length 10): [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]\nTarget: 23",
+  options: [
+    "Index 0",
+    "Index 9",
+    "Index 4 or 5 (the middle)",
+    "Index 23",
+    "It checks every index in order"
+  ],
+  answer: 2,
+  explanation: "Binary search always starts at the middle of the current range; for indices 0-9, that's index 4 (using integer division of (0+9)/2)."
+},
+{
+  category: "Sorting and Searching",
+  question: "Which is the worst-case time complexity shared by bubble sort, selection sort, AND insertion sort?",
+  options: [
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(n^2)",
+    "O(1)"
+  ],
+  answer: 3,
+  explanation: "All three simple sorting algorithms degrade to roughly n² comparisons/swaps in the worst case."
+},
+
+// ======================= COMPLEXITY / BIG-O (WEEK 13) =======================
+{
+  category: "Complexity and Big-O",
+  question: "Which of these growth rates is SLOWEST growing (best) as n gets large?",
+  options: [
+    "O(n^2)",
+    "O(n log n)",
+    "O(log n)",
+    "O(n)",
+    "O(2^n)"
+  ],
+  answer: 2,
+  explanation: "Among these options, O(log n) grows the most slowly as n increases."
+},
+{
+  category: "Complexity and Big-O",
+  question: "What is the time complexity of the loop below?",
+  code: "for (int i = 0; i < n; i++) {\n    System.out.println(i);\n}",
+  options: [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n^2)",
+    "O(n!)"
+  ],
+  answer: 2,
+  explanation: "A single loop that runs n times is O(n)."
+},
+{
+  category: "Complexity and Big-O",
+  question: "What is the time complexity of the nested loop below?",
+  code: "for (int i = 0; i < n; i++) {\n    for (int j = 0; j < n; j++) {\n        System.out.println(i + j);\n    }\n}",
+  options: [
+    "O(n)",
+    "O(2n)",
+    "O(n^2)",
+    "O(n log n)",
+    "O(log n)"
+  ],
+  answer: 2,
+  explanation: "The inner loop runs n times for each of the outer loop's n iterations: n × n = O(n²)."
+},
+{
+  category: "Complexity and Big-O",
+  question: "What is merge sort's time complexity?",
+  options: [
+    "O(n)",
+    "O(n^2)",
+    "O(n log n)",
+    "O(log n)",
+    "O(1)"
+  ],
+  answer: 2,
+  explanation: "Merge sort splits the array in half repeatedly (log n levels) and merges all elements at each level (O(n) per level)."
+},
+{
+  category: "Complexity and Big-O",
+  question: "Why is merge sort generally preferred over bubble/selection/insertion sort for LARGE datasets?",
+  options: [
+    "It uses less memory.",
+    "O(n log n) grows much more slowly than O(n^2) as n gets large.",
+    "It doesn't require recursion.",
+    "It only works on already-sorted data.",
+    "It's the only stable sort."
+  ],
+  answer: 1,
+  explanation: "For large n, O(n log n) completes dramatically fewer operations than O(n²)."
+},
+{
+  category: "Complexity and Big-O",
+  question: "Which ordering correctly lists these from slowest-growing (best) to fastest-growing (worst)?",
+  options: [
+    "O(1) < O(log n) < O(n) < O(n^2)",
+    "O(n^2) < O(n) < O(log n) < O(1)",
+    "O(1) < O(n^2) < O(n) < O(log n)",
+    "They all grow at the same rate.",
+    "O(log n) < O(1) < O(n) < O(n^2)"
+  ],
+  answer: 0,
+  explanation: "From best to worst: constant, logarithmic, linear, quadratic - O(1) < O(log n) < O(n) < O(n²)."
+},
+{
+  category: "Complexity and Big-O",
+  question: "In Big-O analysis, what do we usually care about most?",
+  options: [
+    "The exact runtime in seconds on a specific computer.",
+    "How the runtime grows as the input size n grows very large.",
+    "The amount of code written.",
+    "The programmer's typing speed.",
+    "The number of variables declared."
+  ],
+  answer: 1,
+  explanation: "Big-O is about asymptotic growth rate, independent of any particular machine's raw speed."
+},
+{
+  category: "Complexity and Big-O",
+  question: "For a sorted array of 1,000,000 elements, roughly how many comparisons does binary search need in the worst case?",
+  options: [
+    "About 1,000,000 as well",
+    "About 500,000",
+    "About 20",
+    "About 1",
+    "About 1,000"
+  ],
+  answer: 2,
+  explanation: "log₂(1,000,000) ≈ 20 - a dramatic improvement over linear search's up-to-1,000,000 comparisons."
+},
+
+// ======================= STRINGS, I/O AND LAMBDA EXPRESSIONS (WEEKS 14-15) =======================
+{
+  category: "Strings, I/O and Lambda Expressions",
+  question: "What is printed by the code below?",
+  code: "String s = \"Hello\";\ns.concat(\" World\");\nSystem.out.println(s);",
+  options: [
+    "Hello World",
+    "Hello",
+    "World",
+    "Compile error",
+    "Hello  World (extra space)"
+  ],
+  answer: 1,
+  explanation: "Strings are immutable - concat() returns a brand-new String, but s itself was never reassigned, so it's still \"Hello\"."
+},
+{
+  category: "Strings, I/O and Lambda Expressions",
+  question: "Why is StringBuilder generally preferred over repeated String concatenation (+=) inside a loop?",
+  options: [
+    "StringBuilder is immutable, just like String.",
+    "Each String += creates a brand new String object, which is wasteful in a loop; StringBuilder mutates one buffer in place.",
+    "StringBuilder can only hold numbers.",
+    "There's no real difference.",
+    "String += is actually faster."
+  ],
+  answer: 1,
+  explanation: "Repeated String += allocates a new String every single time; StringBuilder grows one internal buffer instead."
+},
+{
+  category: "Strings, I/O and Lambda Expressions",
+  question: "What is printed by the code below?",
+  code: "Runnable r = () -> System.out.println(\"Running!\");\nr.run();",
+  options: [
+    "Nothing - the lambda is never executed.",
+    "Running!",
+    "Compile error: Runnable cannot be a lambda.",
+    "r.run (literally)",
+    "() -> System.out.println(\"Running!\")"
+  ],
+  answer: 1,
+  explanation: "Runnable is a functional interface (one abstract method, run()); the lambda supplies its body, and calling r.run() executes it."
+},
+{
+  category: "Strings, I/O and Lambda Expressions",
+  question: "What does the code below print?",
+  code: "List<String> names = new ArrayList<>(List.of(\"Charlie\", \"Al\", \"Bob\"));\nnames.sort((a, b) -> a.length() - b.length());\nSystem.out.println(names);",
+  options: [
+    "[Al, Bob, Charlie]",
+    "[Charlie, Al, Bob] (unchanged)",
+    "[Bob, Al, Charlie]",
+    "[Charlie, Bob, Al]",
+    "Compile error"
+  ],
+  answer: 0,
+  explanation: "The lambda compares by string length (Al=2, Bob=3, Charlie=7), sorting shortest to longest."
+},
+{
+  category: "Strings, I/O and Lambda Expressions",
+  question: "Which kind of interface must a lambda expression implement in order to be assignable to a variable?",
+  options: [
+    "Any interface with any number of abstract methods.",
+    "A functional interface - one with exactly one abstract method.",
+    "Comparable only.",
+    "Runnable only.",
+    "Lambdas can't implement interfaces."
+  ],
+  answer: 1,
+  explanation: "A lambda's body supplies the implementation for exactly one abstract method, so its target type must be a functional interface."
+},
+{
+  category: "Strings, I/O and Lambda Expressions",
+  question: "What is printed by the code below?",
+  code: "List<Integer> nums = List.of(1, 2, 3);\nnums.forEach(n -> System.out.print(n * 2 + \" \"));",
+  options: [
+    "1 2 3 ",
+    "2 4 6 ",
+    "1 4 9 ",
+    "3 6 9 ",
+    "Compile error"
+  ],
+  answer: 1,
+  explanation: "forEach applies the lambda to each element, printing double each value: 2, 4, 6."
+},
+{
+  category: "Strings, I/O and Lambda Expressions",
+  question: "What is printed by the code below?",
+  code: "String a = new String(\"hi\");\nString b = new String(\"hi\");\nSystem.out.println(a == b);\nSystem.out.println(a.equals(b));",
+  options: [
+    "true, true",
+    "false, false",
+    "true, false",
+    "false, true",
+    "Compile error"
+  ],
+  answer: 3,
+  explanation: "`new String(...)` forces two distinct objects, so == (reference comparison) is false; .equals() compares content, which matches - true."
+},
+{
+  category: "Strings, I/O and Lambda Expressions",
+  question: "Which class is most commonly used to read user input from the keyboard in Java?",
+  options: [
+    "FileReader",
+    "Scanner",
+    "StringBuilder",
+    "BufferedImage",
+    "Comparator"
+  ],
+  answer: 1,
+  explanation: "`new Scanner(System.in)` is the standard way to read keyboard input in Java."
+},
+
 // ======================= OFFICIAL SAMPLE EXAM - PROGRAMMING STYLE =======================
 {
   category: "Official Sample Exam",

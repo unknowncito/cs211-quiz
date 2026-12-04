@@ -274,6 +274,13 @@
     startQuiz(officials, document.getElementById("shuffleOpts").checked);
   });
 
+  const fullExamBtn = document.getElementById("fullExamBtn");
+  fullExamBtn.textContent = "Full Run (All " + QUESTIONS.length + " Questions)";
+  fullExamBtn.addEventListener("click", () => {
+    const all = shuffle(QUESTIONS);
+    startQuiz(all, document.getElementById("shuffleOpts").checked);
+  });
+
   nextBtn.addEventListener("click", nextQuestion);
   quitBtn.addEventListener("click", goToSetup);
 
