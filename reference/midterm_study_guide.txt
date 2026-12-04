@@ -1,0 +1,154 @@
+CS 211 Midterm Review Guide (from Canvas: Week 7 - Midterm this week)
+Source file: CS211_MidtermExam_StudyGuide.pdf
+
+NOTE FROM PROF: "These are not my materials! We have NOT covered enumerations or the
+keyword static. Otherwise, everything here is covered!" (for the Fall 2026 midterm specifically)
+
+=====================================================================
+In preparing for your test, you should be aware that anything in the required readings, anything
+presented in lecture, and anything covered in the labs and assignments, is valid testing material.
+Format will be part multiple choice, part fill-in-the-blank, part coding.
+
+JAVA BASICS
+- Java compiler translates source code -> bytecode -> runs on the JVM.
+- syntax (how to write) vs semantics (what it means).
+- Errors: compile-time (syntax/type errors), run-time (divide by zero, out-of-bounds, null
+  pointer), semantic (compiles/runs but wrong result).
+- Edit-Compile-Run cycle.
+- Whitespace is flexible (no meaningful indentation like Python); can't have newlines inside a
+  string literal.
+- Comments: /* multi-line */ and // to end of line.
+- Identifiers: letters, numbers, underscores, $ - can't start with a number.
+- Keywords have built-in meaning (for, while, if, case, switch, public, private...).
+- Primitive types (8): boolean, char, byte, short, int, long, float, double - fixed size, atomic.
+- Reference types: created via class or array definitions.
+- Casting: implicit (no info lost, e.g. int->double) vs explicit (lossy, e.g. double->int).
+- Declaration: type + identifier.
+- Expression (evaluates to a value) vs Statement (an instruction, may contain expressions).
+  Ternary ?: is an expression.
+- Strings: + concatenation, implicit toString conversion, escape sequences (\t \n \" \\),
+  equality via .equals() not ==, Strings are immutable.
+- Printing: System.out.println/print/printf.
+- Scanner: nextInt(), nextDouble(), next(), nextLine().
+- Constants: final keyword, ALL_CAPS naming convention.
+- Increment/decrement: x++, ++x, x--, --x.
+
+CONTROL FLOW
+- Heavy use of boolean expressions.
+- if / if-else (no elif - use chained else-if with braces).
+- switch: based on primitive (or enum, or String since 1.7); cases are values not expressions;
+  break needed to stop fallthrough; default catches unmatched values.
+- while loop: checks guard before each iteration (may run 0 times).
+- do-while: guard checked after - runs at least once.
+- for loop: init; guard; update.
+- for-each: needs an Iterator (arrays qualify); no index needed.
+- break / continue alter loop/switch flow.
+
+ARRAYS
+- Fixed-length sequences of a single type. e.g. int[] for integers.
+- Type syntax: []'s after type -> String[], int[], multi-dim int[][].
+- Declaration: int[] xs;
+- Instantiation needs exact length: {1,2,3} (declare-time only), new int[]{1,2,3}, new int[10]
+  (fills defaults: 0/false/null).
+- Access/update via xs[index] - index must evaluate to an int. No Python-style slicing.
+
+CLASSES AND OBJECTS
+- Class = blueprint/type; Object = an instance/value of that type (own copy of instance vars).
+- Reference type: we deal with references to objects living in the heap.
+- Variable (named stack container) vs Reference (type,address pair) vs Object (heap value).
+- Aliases: multiple references pointing at the same object; updates visible through all aliases.
+- instance variable: non-static variable declared in a class - every object gets its own copy.
+- constructor: no return type; name must exactly match the class name; default constructor
+  (no explicit constructor) sets fields to default values (0, false, null).
+
+METHODS
+- Named, callable block of code defined inside a class.
+- Modifiers: visibility, static or not, final or not.
+- Method signature: modifiers + return type + name + parameter list.
+  e.g. public static void main(String[] args)
+- Parameters are local variables; formal vs actual parameters.
+- return type: void = no return value; otherwise Java enforces all paths return correct type.
+- Method overloading: same name, different parameter lists (number/types) - no ambiguity.
+  Constructors can be overloaded too.
+
+REFERENCES / PARAMETER PASSING
+- Constructor call result is a reference to the new object, not the object itself.
+- Method calls always pass VALUES:
+  - primitive types: a COPY of the value is passed - original is unaffected.
+  - reference types: a COPY of the reference is passed (an alias) - original reference variable
+    can't be reassigned from inside, but the shared OBJECT's state CAN be mutated and both
+    sides will see that change.
+
+STATIC (bonus/not on this semester's exam per professor's note)
+- static = one shared definition for the whole class (not "unchanging" - that's final).
+- static variable ("class variable"): one copy total; access via Classname.varname.
+- static method: cannot use instance variables; callable without an object: Classname.method().
+- static things can't use non-static things.
+- Object class: ancestor of everything; gives toString() and equals(Object o) - override these.
+
+PACKAGES / JAVADOC / SCOPE / VISIBILITY
+- Packages group classes for reuse; use actual folder structure; import to use short names.
+- jar file = zip of packages/classes; classpath tells Java where to find classes.
+- Scope: class-level data visible to all methods in the class; local data only inside its method.
+- Terminology: variables in a class = "fields"; fields+methods = "members".
+- Command-line args: public static void main(String[] args); parse with Integer.parseInt /
+  Double.parseDouble.
+- Visibility: public (anyone), private (only inside the class - supports encapsulation).
+  Accessor/mutator (getter/setter) methods restore controlled read/write to private fields.
+  Public members define a class's "interface"/API.
+- Javadoc: generates HTML API docs from /** ... */ comments and @param/@return/@author tags.
+
+COMPOSITION
+- "has-a" relationship (vs inheritance's "is-a"). e.g. class Car { private Engine engine; }
+- Delegate functionality to member objects instead of inheriting it.
+- Benefits: runtime flexibility, avoids fragile/deep inheritance chains, better encapsulation
+  (contained objects usually private).
+- Composed object is created/injected in the containing class's constructor.
+- Delegation: outer class methods call into the inner object's methods.
+
+INHERITANCE
+- Code reuse of fields/methods between a parent (superclass/base) and child (subclass/derived).
+- extends keyword: class Car extends Vehicle
+- Subtype relationship: child objects usable anywhere a parent object is expected.
+- Child automatically gets all parent fields/methods (can't remove them; can override non-final
+  methods with the parent's "permission").
+- Visibility across inheritance: public (anyone), protected (package + subclasses outside
+  package), default/package-private (package only), private (declaring class only).
+- super refers to the parent CLASS (this refers to an instance).
+  - super(args) calls a parent constructor - must be the FIRST statement in a child constructor.
+    Java silently inserts super() if you don't call one; compile error if parent has no
+    zero-arg constructor.
+  - super.fieldName reaches a shadowed parent field.
+- Single inheritance only (one parent); Object is the implicit parent if none is given.
+- Overriding: child redefines an inherited method; signature (name, parameter types/order/count,
+  return type) must match EXACTLY. Whichever class the object was actually constructed as
+  decides which version runs, no matter what type you're viewing it through
+  (e.g., ((Dog)d).makeNoise() still calls the Labrador version if d is really a Labrador).
+- Overloading vs Overriding: overloading = same name, different params, no inheritance needed;
+  overriding = inherited method, identical signature, new body, requires inheritance.
+
+ABSTRACT CLASSES
+- Cannot be instantiated; opposite = "concrete" class (can be instantiated).
+- Declared with the abstract keyword: public abstract class Shape { ... }
+- May have abstract methods (declared with ; instead of a body) - inherited like normal members.
+- A child class becomes concrete only if it implements EVERY inherited abstract method.
+- final class = cannot be extended; final method = cannot be overridden.
+
+INTERFACES
+- Java's controlled version of multiple inheritance; an interface IS a type.
+- Defines a group of abstract methods any class may implement; interfaces never have fields.
+- "signs the contract": class Car implements Sellable
+- "fulfills the contract": must implement every interface method, or the class must be abstract.
+- Examples: Comparable (compareTo), Iterator (hasNext/next/remove), Serializable (no methods,
+  just a marker).
+- Interfaces can extend other interfaces.
+
+ENUMERATIONS (bonus/not on this semester's exam per professor's note)
+- A finite, named set of values grouped into a new type.
+  enum TrafficLight { RED, AMBER, GREEN }
+- Mental model: a class with private constructors and a fixed list of static-field values
+  declared up front; can still have its own fields/methods.
+- Usage: EnumName.EnumValue; inside a switch just EnumValue; iterate with
+  for (Grade g : Grade.values()) { ... }
+- Advanced: can give enum values fields + a private/package constructor + "constructor calls"
+  for each value (e.g., SMALL(10), MEDIUM(15), LARGE(20)).

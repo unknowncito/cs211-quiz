@@ -1,0 +1,174 @@
+Sample CS211 Midterm Exam (from Canvas: Week 7 - Midterm this week)
+Source file: SampleCS211MidtermExam.pdf
+
+MULTIPLE CHOICE SAMPLE
+
+1. For what values of x does the default case execute in the code below? x is declared as an
+   integer.
+   switch (x) {
+     case 2: ... break;
+     case 3: ... break;
+     case 4: ... break;
+     default: ... // When does this execute?
+   }
+   a. Only for value 5
+   b. Only for all values greater than 4
+   c. Only for values that are not 2, 3, or 4
+   d. For any value
+   ANSWER: c
+
+2. How many times will the loop iterate, if the input is 10 5 107 99 103?
+   x = scnr.nextInt();
+   while (x > 100) {
+     // Do something
+     x = scnr.nextInt();
+   }
+   a. 1
+   b. 2
+   c. 3
+   d. 4
+   ANSWER: b  (first value 105 > 100 keeps the loop going one more read; 107 > 100 continues;
+   99 stops it - loop body runs twice before the guard fails)
+
+3. What is the content of array ages after calling shift()?
+   public static void shift(int[] nums) {
+     int i;
+     for (i = 0; i < nums.length - 1; ++i) {
+       nums[i] = nums[i+1];
+     }
+   }
+   public static void main(String[] args) {
+     int[] ages = {16, 19, 24, 17};
+     shift(ages);
+   }
+   a. {16, 19, 24, 17}
+   b. {19, 24, 17, 17}
+   c. {19, 24, 17, 16}
+   d. {16, 16, 19, 24}
+   ANSWER: b
+
+4. Select the default constructor signature for a Student class.
+   a. public Student( )
+   b. public void Student( )
+   c. private void Student( )
+   d. private Student( )
+   ANSWER: a
+
+5. Which method has been overridden?
+   public class Vehicle {
+     public void setID(int pID) { ... }
+     public String getName(){ ... }
+   }
+   public class Plane extends Vehicle {
+     public Plane(){ ... }
+     public void setID(int pID1, int pID2){ ... }
+     public void getName(String name){ ... }
+     public String getName(){ ... }
+   }
+   a. setID(int pID)
+   b. Plane()
+   c. setID(int pID)
+   d. getName()
+   ANSWER: d  (getName() with no params matches Vehicle's signature exactly - that's an
+   override. setID(int,int) and getName(String) are OVERLOADS, not overrides, because their
+   parameter lists differ.)
+
+FILL-IN-THE-BLANK SAMPLE
+
+Design a simple Computer class in Java; a computer has three attributes: brand (String),
+ramSize (int), price (double).
+
+public class Computer {
+  private __________ brand;
+  private __________ ramSize;
+  private __________ price;
+
+  public Computer(__________ brand, __________ ramSize, __________ price) {
+    this.brand = brand;
+    this.__________ = ramSize;
+    this.__________ = price;
+  }
+
+  public __________ getBrand() { return brand; }
+  public void __________(String brand) { this.brand = brand; }
+  public int __________() { return ramSize; }
+  public void setRamSize(__________ ramSize) { this.ramSize = ramSize; }
+  public __________ getPrice() { return price; }
+  public void setPrice(__________ price) { this.price = price; }
+  public __________ toString() {
+    return "Computer [Brand: " + brand + ", RAM: " + ramSize + " GB" + ", Price: $" + price + "]";
+  }
+}
+
+ANSWERS (in order): String, int, double, String, int, double, ramSize, price, String,
+setBrand, getRamSize, int, double, double, String
+
+PROGRAMMING SAMPLE
+
+public enum Price {
+  SMALL(10), MEDIUM(15), LARGE(20);
+  private int amount;
+  Price(int amount) { this.amount = amount; }
+  public int getAmount() { return amount; }
+}
+
+public class Clothing {
+  private String material;
+  public Clothing(String material) { this.material = material; }
+  public String getMaterial() { return material; }
+}
+
+public abstract class Tshirt extends Clothing {
+  private String color;
+  private Price size;
+  public Tshirt(String material, String color, Price size) {
+    super(material);
+    this.color = color;
+    this.size = size;
+  }
+  public String getColor() { return color; }
+  public Price getSize() { return size; }
+  public abstract String display();
+}
+
+public class StoreLocation {
+  private String city;
+  public StoreLocation(String city) { this.city = city; }
+  public String getCity() { return city; }
+}
+
+TASK: Write GraphicTShirt (inherits from Tshirt):
+  - fields: brand (String), loc (StoreLocation)
+  - parameterized constructor: material, color, size, brand, location
+  - setBrand() / getBrand()
+  - MUST implement display() because Tshirt is abstract
+
+Given:
+  StoreLocation loc = new StoreLocation("New York");
+  GraphicTShirt shirt = new GraphicTShirt("Cotton", "Pink", Price.MEDIUM, "Gucci", loc);
+  shirt.display();
+
+Expected output:
+  T Shirt Material: Cotton Color: Pink Size: MEDIUM Brand: Gucci Price: 15  Location: New York
+
+ANSWER:
+public class GraphicTShirt extends Tshirt {
+  private String brand;
+  private StoreLocation loc;
+
+  public GraphicTShirt(String material, String color, Price size, String brand, StoreLocation loc) {
+    super(material, color, size);
+    this.brand = brand;
+    this.loc = loc;
+  }
+
+  public void setBrand(String brand) { this.brand = brand; }
+  public String getBrand() { return this.brand; }
+
+  public String display() {
+    String result = "T Shirt Material: " + getMaterial() + " Color: " + getColor() +
+        " Size: " + getSize() + " Brand: " + brand + " Price: " + getSize().getAmount() +
+        " Location: " + loc.getCity();
+    return result;
+  }
+}
